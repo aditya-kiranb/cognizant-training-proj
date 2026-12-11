@@ -61,11 +61,9 @@ class AuthenticationFlowTests {
 	void validLoginEstablishesSessionAndAllowsDashboardAccess() throws Exception {
 		MvcResult result = login(USERNAME, PASSWORD);
 		assertEquals(200, result.getResponse().getStatus());
+		assertTrue(result.getResponse().getContentAsString().contains("/dashboard.html"));
 
 		MockHttpSession session = (MockHttpSession) result.getRequest().getSession(false);
-
-		mockMvc.perform(post("/api/auth/login").with(csrf()).param("username", USERNAME).param("password", PASSWORD))
-				.andExpect(jsonPath("$.redirectUrl").value("/dashboard.html"));
 
 		mockMvc.perform(get("/api/employee/dashboard").session(session))
 				.andExpect(status().isOk())
