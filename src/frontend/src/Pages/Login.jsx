@@ -3,10 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { login, logout } from '../Services/API';
 import './Login.css';
 
+// Ordered by priority: if a user holds several roles, the first match wins.
+const ROLE_ROUTES = [
+  { authority: 'ROLE_ADMIN', role: 'admin', path: '/admin-profile' },
+  { authority: 'ROLE_EMPLOYEE', role: 'employee', path: '/employee-profile' },
+];
+
 function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('employee');
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
@@ -16,17 +21,17 @@ function Login() {
     try {
       const data = await login(username, password);
 
-      // The server decides the real role; the dropdown must match it.
-      const actualRole = data.roles.includes('ROLE_ADMIN') ? 'admin' : 'employee';
-      if (actualRole !== role) {
+      // The server decides the role; route the user to the matching profile page.
+      const match = ROLE_ROUTES.find((r) => data.roles.includes(r.authority));
+      if (!match) {
         await logout();
-        setError(`These credentials are not for an ${role} account. Choose the correct account type.`);
+        setError('Your account has no role that can access this application.');
         return;
       }
 
       sessionStorage.setItem('username', data.username);
-      sessionStorage.setItem('role', actualRole);
-      navigate(actualRole === 'admin' ? '/admin-profile' : '/employee-profile');
+      sessionStorage.setItem('role', match.role);
+      navigate(match.path);
     } catch (err) {
       setError(err.message);
     }
@@ -55,11 +60,6 @@ function Login() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <label>Account Type</label>
-          <select value={role} onChange={(e) => setRole(e.target.value)}>
-            <option value="employee">Employee</option>
-            <option value="admin">Admin</option>
-          </select>
           {error && <div className="login-error" role="alert">{error}</div>}
           <button type="submit"> Login </button>
         </form>
