@@ -1,6 +1,5 @@
 import {useState} from 'react';
 import { login } from '../Services/API';
-import './Login.css';
 function Login(){
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -23,7 +22,7 @@ function Login(){
         <div className="login-container">
             <div className ="login-box">
                 <h1>Employee Login System</h1>
-                <p>Sign in to your account</p>
+                <p>Sign in</p>
 
                 <form onSubmit ={handleLogin}>
                     <label>Username</label>
@@ -34,9 +33,9 @@ function Login(){
                     onChange={(e) => setUsername(e.target.value)}
                     required
                     />
-                    <label>Password</label>
+                    <label>password</label>
                      <input
-                    type="password"
+                    type="text"
                     placeholder="Enter Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
