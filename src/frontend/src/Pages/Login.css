@@ -1,0 +1,112 @@
+/* Login page: typography and layout only, colors come from the existing theme variables */
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: 'Inter', var(--sans);
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  box-sizing: border-box;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.login-box h1 {
+  margin: 0 0 6px;
+  font-family: 'Inter', var(--heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.login-box > p {
+  margin: 0 0 28px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  text-align: center;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-box label {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-h);
+}
+
+.login-box label:first-child {
+  margin-top: 0;
+}
+
+.login-box input,
+.login-box select {
+  width: 100%;
+  padding: 11px 13px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.1px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-box input::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.login-box input:focus,
+.login-box select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.login-box button {
+  margin-top: 28px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.login-box button:hover {
+  opacity: 0.9;
+}
+
+.login-box button:active {
+  transform: translateY(1px);
+}
+
+.login-box button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
