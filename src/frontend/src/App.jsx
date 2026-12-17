@@ -1,11 +1,21 @@
-import { useState } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Login from './Pages/Login.jsx';
 import HomePage from './Pages/HomePage.jsx';
 import './App.css';
-function App() {
- const [loggedIn, setLoggedIn] = useState(false);
- return loggedIn
-   ? <HomePage />
-   : <Login onLogin={() => setLoggedIn(true)} />;
+
+// UI-only guard. The backend still enforces real access control.
+function RequireLogin({ children }) {
+  return sessionStorage.getItem('role') ? children : <Navigate to="/" replace />;
 }
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/home" element={<RequireLogin><HomePage /></RequireLogin>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
 export default App;

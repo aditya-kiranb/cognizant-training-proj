@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { logout } from "../Services/API";
 import AdminEmployees from "./AdminEmployees.jsx";
+import EmployeeList from "./EmployeeList.jsx";
 async function getJson(url) {
   const res = await fetch(url, { credentials: "include" });
   if (!res.ok) {
@@ -15,6 +18,7 @@ export default function HomePage() {
   const [employees, setEmployees] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function load() {
@@ -24,26 +28,23 @@ export default function HomePage() {
         // Works for a plain array or a Spring Page response
         setEmployees(Array.isArray(data) ? data : data.content ?? []);
       } catch (e) {
-        if (e.status === 401) window.location.href = "/login";
-        else setError(e.message);
+        if (e.status === 401) {
+          sessionStorage.clear();
+          navigate("/");
+        } else setError(e.message);
       } finally {
         setLoading(false);
       }
     }
     load();
-  }, []);
+  }, [navigate]);
 
-  async function logout() {
- await fetch("/api/auth/me", { credentials: "include" }); // refreshes the token cookie
- const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
- const res = await fetch("/api/auth/logout", {
-   method: "POST",
-   credentials: "include",
-   headers: match ? { "X-XSRF-TOKEN": decodeURIComponent(match[1]) } : {},
- });
- if (res.ok) window.location.href = "/";
- else setError(`Logout failed (${res.status})`);
-}
+  async function handleLogout() {
+    const res = await logout();
+    if (!res.ok) return setError(`Logout failed (${res.status})`);
+    sessionStorage.clear();
+    navigate("/");
+  }
 
   if (loading) return <p>Loading...</p>;
 
@@ -63,7 +64,7 @@ export default function HomePage() {
         style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
       >
         <h1 style={{ fontSize: 36, lineHeight: 1.2 }}>Employee Management System</h1>
-        <button onClick={logout}>Log out</button>
+        <button onClick={handleLogout}>Log out</button>
       </header>
 
       {user && <p>Welcome, {user.username}</p>}
@@ -83,9 +84,11 @@ export default function HomePage() {
         </section>
       )}
 
-      {user?.role === "ADMIN" && (
-<AdminEmployees employees={employees} setEmployees={setEmployees} />
-)}
+      {user?.role === "ADMIN" ? (
+        <AdminEmployees employees={employees} setEmployees={setEmployees} />
+      ) : (
+        !error && <EmployeeList employees={employees} />
+      )}
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import EmployeeList from "./EmployeeList.jsx";
 const empty = {
  firstName: "", lastName: "", email: "", mobile: "", department: "",
  designation: "", dateOfJoining: "", salary: "", status: "ACTIVE",
@@ -58,14 +59,7 @@ export default function AdminEmployees({ employees, setEmployees }) {
 <button type="submit">Add</button>
 </form>
      {message && <p role="alert" style={{ color: "crimson" }}>{message}</p>}
-<h2>All employees</h2>
-     {employees.length === 0 && <p>No employees yet.</p>}
-     {employees.map((emp) => (
-<p key={emp.id}>
-         {emp.firstName} {emp.lastName} ({emp.department}, {emp.status}){" "}
-<button onClick={() => remove(emp)}>Remove</button>
-</p>
-     ))}
+<EmployeeList employees={employees} onRemove={remove} />
 </section>
  );
 }
