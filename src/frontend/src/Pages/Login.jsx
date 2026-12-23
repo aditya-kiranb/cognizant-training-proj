@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import { login } from '../Services/API';
-function Login(){
+function Login({ onLogin }){
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const[role, setRole]= useState('employee');
@@ -10,7 +10,7 @@ function Login(){
  e.preventDefault();
  try {
    await login(username, password);
-   alert('Logged in');
+   onLogin();
  } catch (err) {
    alert(err.message);
  }
