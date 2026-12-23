@@ -1,5 +1,6 @@
 import { useState } from "react";
 import EmployeeList from "./EmployeeList.jsx";
+import "../components/EmployeeSearch.css";
 const empty = {
  firstName: "", lastName: "", email: "", mobile: "", department: "",
  designation: "", dateOfJoining: "", salary: "", status: "ACTIVE",

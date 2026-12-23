@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "../Services/API";
 import AdminEmployees from "./AdminEmployees.jsx";
 import EmployeeList from "./EmployeeList.jsx";
+import EmployeeSearch from "../components/EmployeeSearch.jsx";
 async function getJson(url) {
   const res = await fetch(url, { credentials: "include" });
   if (!res.ok) {
@@ -84,6 +85,7 @@ export default function HomePage() {
         </section>
       )}
 
+      {!error && <EmployeeSearch employees={employees} />}
       {user?.role === "ADMIN" ? (
         <AdminEmployees employees={employees} setEmployees={setEmployees} />
       ) : (
