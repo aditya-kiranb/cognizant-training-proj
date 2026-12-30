@@ -21,5 +21,8 @@ public record EmployeeResponse(Long id, String firstName, String lastName, Strin
                 e.getDepartment(), e.getDesignation(), e.getDateOfJoining(), e.getSalary(), e.getStatus());
 
     }
-
+public EmployeeResponse withoutSalary() {
+       return new EmployeeResponse(id, firstName, lastName, email, mobile,
+               department, designation, dateOfJoining, null, status);
+   }
 }

@@ -25,7 +25,7 @@ export default function EmployeeDetails() {
    ["Mobile", emp.mobile || "Not provided"],
    ["Department", emp.department],
    ["Date of joining", new Date(`${emp.dateOfJoining}T00:00:00`).toLocaleDateString("en-US", { dateStyle: "medium" })],
-   ["Salary", Number(emp.salary).toLocaleString("en-US", { style: "currency", currency: "USD" })],
+   ...(emp.salary != null ? [["Salary", Number(emp.salary).toLocaleString("en-US", { style: "currency", currency: "USD" })]] : []),
  ];
  return (
 <div className="details-page">

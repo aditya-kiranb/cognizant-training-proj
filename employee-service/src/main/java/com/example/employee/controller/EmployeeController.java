@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 @RestController
 @RequestMapping("/api/employees")
 public class EmployeeController {
@@ -16,17 +17,39 @@ public class EmployeeController {
        this.service = service;
    }
    @GetMapping
-   public List<EmployeeResponse> findAll() {
-       return service.findAll();
-   }
-   @GetMapping("/search")
-   public List<EmployeeResponse> search(@RequestParam String keyword) {
-       return service.search(keyword);
-   }
-   @GetMapping("/{id}")
-   public EmployeeResponse findById(@PathVariable Long id) {
-       return service.findById(id);
-   }
+
+    public List<EmployeeResponse> findAll(Authentication auth) {
+
+        return service.findAll().stream().map(e -> visibleTo(e, auth)).toList();
+
+    }
+
+    @GetMapping("/search")
+
+    public List<EmployeeResponse> search(@RequestParam String keyword, Authentication auth) {
+
+        return service.search(keyword).stream().map(e -> visibleTo(e, auth)).toList();
+
+    }
+
+    @GetMapping("/{id}")
+
+    public EmployeeResponse findById(@PathVariable Long id, Authentication auth) {
+
+        return visibleTo(service.findById(id), auth);
+
+    }
+
+    private EmployeeResponse visibleTo(EmployeeResponse employee, Authentication auth) {
+
+        boolean admin = auth.getAuthorities().stream()
+
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN") || a.getAuthority().equals("ADMIN"));
+
+        return admin ? employee : employee.withoutSalary();
+
+    }
+ 
    @PostMapping
    public ResponseEntity<EmployeeResponse> create(@Valid @RequestBody EmployeeRequest request) {
        EmployeeResponse created = service.create(request);
