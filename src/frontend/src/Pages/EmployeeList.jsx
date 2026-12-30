@@ -2,6 +2,10 @@ import { useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
+import EmployeeFilters from "../components/EmployeeFilters.jsx";
+
+import { emptyFilters, filterEmployees } from "../components/filterEmployees.js";
+
  
 
 const PAGE_SIZE = 6;
@@ -16,7 +20,19 @@ export default function EmployeeList({ employees = [], onRemove }) {
 
  
 
-    const totalPages = Math.ceil(employees.length / PAGE_SIZE);
+    const [filters, setFilters] = useState(emptyFilters);
+
+    const filteredEmployees = filterEmployees(employees, filters);
+
+    function changeFilters(next) {
+
+        setFilters(next);
+
+        setCurrentPage(1);
+
+    }
+
+    const totalPages = Math.ceil(filteredEmployees.length / PAGE_SIZE);
 
  
 
@@ -24,7 +40,7 @@ export default function EmployeeList({ employees = [], onRemove }) {
 
  
 
-    const displayedEmployees = employees.slice(
+    const displayedEmployees = filteredEmployees.slice(
 
         startIndex,
 
@@ -73,6 +89,24 @@ export default function EmployeeList({ employees = [], onRemove }) {
             ) : (
 
                 <>
+
+                    <EmployeeFilters
+
+                        employees={employees}
+
+                        filters={filters}
+
+                        onChange={changeFilters}
+
+                        shown={filteredEmployees.length}
+
+                    />
+
+                    {filteredEmployees.length === 0 && (
+
+                        <p>No employees match these filters.</p>
+
+                    )}
 
                     <div className="employee-list">
 
