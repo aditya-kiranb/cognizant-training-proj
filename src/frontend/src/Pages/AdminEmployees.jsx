@@ -5,6 +5,10 @@ const empty = {
  firstName: "", lastName: "", email: "", mobile: "", department: "",
  designation: "", dateOfJoining: "", salary: "", status: "ACTIVE",
 };
+const labels = {
+ firstName: "First Name", lastName: "Last Name", email: "Email", mobile: "Mobile",
+ department: "Department", designation: "Designation", dateOfJoining: "Date of Joining", salary: "Salary",
+};
 async function send(url, method, body, retry = true) {
  const token = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
  const res = await fetch(url, {
@@ -45,8 +49,8 @@ export default function AdminEmployees({ employees, setEmployees }) {
        {Object.keys(empty).filter((k) => k !== "status").map((key) => (
 <input
            key={key}
-           placeholder={key}
-           aria-label={key}
+           placeholder={labels[key]}
+           aria-label={labels[key]}
            type={key === "dateOfJoining" ? "date" : key === "salary" ? "number" : key === "email" ? "email" : "text"}
            required={key !== "mobile"}
            value={form[key]}
