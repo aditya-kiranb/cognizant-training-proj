@@ -1,0 +1,27 @@
+.employee-table-wrap { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid #263554; border-radius: 12px; }
+
+.employee-table { width: 100%; border-collapse: collapse; background: #111a2e; }
+
+.employee-table th, .employee-table td { padding: 14px 16px; text-align: left; color: #e5e7eb; border-bottom: 1px solid #223050; }
+
+.employee-table th { background: #17233d; color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+
+.employee-table tbody tr:hover { background: #182542; }
+
+.employee-table td:last-child { white-space: nowrap; }
+
+.employee-table td button { width: auto; margin: 0 6px 0 0; padding: 6px 12px; font-size: 13px; border-radius: 6px; background: transparent; border: 1px solid #3b82f6; color: #93c5fd; }
+
+.employee-table td button.btn-remove { border-color: #7f1d1d; color: #fca5a5; }
+
+.employee-table td button:hover { background: #22345c; }
+
+.status-pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #14532d; color: #bbf7d0; }
+
+.status-pill.inactive { background: #7f1d1d; color: #fecaca; }
+
+.view-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #263554; border-radius: 10px; }
+
+.view-toggle button { width: auto; margin: 0; padding: 6px 18px; background: transparent; border: 0; color: #94a3b8; }
+
+.view-toggle button:disabled { background: #2563eb; color: #fff; opacity: 1; cursor: default; }

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import EmployeeStatusFilter from "../components/EmployeeStatusFilter.jsx";
+import EmployeeTable from "../components/EmployeeTable.jsx";
 const PAGE_SIZE = 6;
 export default function EmployeeList({ employees = [], onRemove, onEdit, showStatusFilter = false }) {
  const navigate = useNavigate();
  const [currentPage, setCurrentPage] = useState(1);
+ const [view, setView] = useState("cards");
  const [statusFilter, setStatusFilter] = useState("ALL");
 const filteredEmployees =
  statusFilter === "ALL"
@@ -25,6 +27,10 @@ const filteredEmployees =
  return (
 <section className="employee-list-section">
 <h2>All Employees</h2>
+<div className="view-toggle">
+<button type="button" disabled={view === "cards"} onClick={() => setView("cards")}>Cards</button>
+<button type="button" disabled={view === "table"} onClick={() => setView("table")}>Table</button>
+</div>
 {showStatusFilter && (
 <EmployeeStatusFilter
    value={statusFilter}
@@ -35,7 +41,15 @@ const filteredEmployees =
 <p>No employees yet.</p>
      ) : (
 <>
-<div className="employee-list">
+{view === "table" && (
+<EmployeeTable
+   employees={displayedEmployees}
+   onView={openProfile}
+   onEdit={onEdit}
+   onRemove={onRemove && removeEmployee}
+ />
+)}
+<div className="employee-list" style={view === "table" ? { display: "none" } : undefined}>
            {displayedEmployees.map((emp) => (
 <div className="employee-card" key={emp.id}>
 <div
