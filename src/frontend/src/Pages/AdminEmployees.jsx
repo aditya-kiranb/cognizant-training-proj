@@ -84,7 +84,7 @@ setSuccess("Employee removed");
 </form>
      {message && <p role="alert" style={{ color: "crimson" }}>{message}</p>}
      {success && <p role="status">{success}</p>}
-<EmployeeList employees={employees} onRemove={remove} onEdit={startEdit} />
+<EmployeeList employees={employees} onRemove={remove} onEdit={startEdit} showStatusFilter/>
 </section>
  );
 }

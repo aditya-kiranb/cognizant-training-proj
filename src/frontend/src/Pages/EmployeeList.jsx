@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import EmployeeStatusFilter from "../components/EmployeeStatusFilter.jsx";
 const PAGE_SIZE = 6;
-export default function EmployeeList({ employees = [], onRemove, onEdit }) {
+export default function EmployeeList({ employees = [], onRemove, onEdit, showStatusFilter = false }) {
  const navigate = useNavigate();
  const [currentPage, setCurrentPage] = useState(1);
- const totalPages = Math.ceil(employees.length / PAGE_SIZE);
+ const [statusFilter, setStatusFilter] = useState("ALL");
+const filteredEmployees =
+ statusFilter === "ALL"
+   ? employees
+   : employees.filter((e) => String(e.status).toUpperCase() === statusFilter);
+ const totalPages = Math.ceil(filteredEmployees.length / PAGE_SIZE);
  const startIndex = (currentPage - 1) * PAGE_SIZE;
- const displayedEmployees = employees.slice(startIndex, startIndex + PAGE_SIZE);
+ const displayedEmployees = filteredEmployees.slice(startIndex, startIndex + PAGE_SIZE);
  function openProfile(emp) {
    navigate(`/employee/${emp.id}`);
  }
@@ -19,7 +25,13 @@ export default function EmployeeList({ employees = [], onRemove, onEdit }) {
  return (
 <section className="employee-list-section">
 <h2>All Employees</h2>
-     {employees.length === 0 ? (
+{showStatusFilter && (
+<EmployeeStatusFilter
+   value={statusFilter}
+   onChange={(value) => { setStatusFilter(value); setCurrentPage(1); }}
+ />
+)}
+     {filteredEmployees.length === 0 ? (
 <p>No employees yet.</p>
      ) : (
 <>

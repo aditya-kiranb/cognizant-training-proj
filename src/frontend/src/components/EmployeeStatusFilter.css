@@ -1,0 +1,44 @@
+/* ++++++++ Employee Status Filter +++++++*/
+ 
+.employee-filter{
+    display:flex;
+    align-items: center;
+    gap: 14px;
+    width:100%;
+    margin:0 0 24px;
+ 
+}
+ 
+.employee-filter label{
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+}
+ 
+.employee-filter select{
+    min-width:190px;
+    padding: 11px 36px 11px 14px;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background-color: #172338;
+    color: #f1f5f9;
+    font-family: Arial, Helvetical, sans-serif;
+    font-size:14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+ 
+.employee-filter select:hover{
+    border-color: #64748b;
+}
+ 
+.employee-filter select:foxus{
+    outline:none;
+    border-color: #3b82f6;
+    box-shadow:0 0 0 2px rgba(59, 130, 244, 0.15);
+}
+ 
+.employee-filter select option{
+    background-color: #172338;
+    color:#f1f5f9;
+}
