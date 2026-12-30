@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
  
 import { useNavigate } from "react-router-dom";
 import "./EmployeeSearch.css";
  
  
  
-function EmployeeSearch({ employees = [] }) {
+function EmployeeSearch() {
  
     const [searchTerm, setSearchTerm] = useState("");
  
@@ -17,16 +17,21 @@ function EmployeeSearch({ employees = [] }) {
  
  
  
-    const filteredEmployees = employees.filter((employee) => {
- const search = searchTerm.trim().toLowerCase();
- const id = String(employee.id ?? "").toLowerCase();
- const fullName = `${employee.firstName ?? ""} ${employee.lastName ?? ""}`.toLowerCase();
- const department = String(employee.department ?? "").toLowerCase();
- const email = String(employee.email ?? "" ).toLowerCase();
- const employmentStatus = String(employee.employmentStatus ?? "").toLowerCase();
- 
- return id === search || fullName.includes(search) || department.includes(search) || email.includes(search) || employmentStatus.includes(search);
-});
+    const [results, setResults] = useState([]);
+const term = searchTerm.trim();
+useEffect(() => {
+ if (!term) return;
+ const controller = new AbortController();
+ fetch(`/api/employees/search?keyword=${encodeURIComponent(term)}`, {
+   credentials: "include",
+   signal: controller.signal,
+ })
+   .then((res) => (res.ok ? res.json() : []))
+   .then(setResults)
+   .catch(() => {});
+ return () => controller.abort();
+}, [term]);
+const filteredEmployees = term ? results : [];
  
  
  
@@ -65,7 +70,11 @@ function EmployeeSearch({ employees = [] }) {
                 onChange={handleSearchChange}
  
             />
- 
+ {searchTerm && (
+<button type="button" onClick={() => { setSearchTerm(""); setResults([]); setShowResults(false); }}>
+   Clear Search
+</button>
+)}
  
  
             {showResults && searchTerm.trim() !== "" && (

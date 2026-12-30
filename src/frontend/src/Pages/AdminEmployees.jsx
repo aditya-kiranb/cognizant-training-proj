@@ -23,25 +23,47 @@ async function send(url, method, body, retry = true) {
 export default function AdminEmployees({ employees, setEmployees }) {
  const [form, setForm] = useState(empty);
  const [message, setMessage] = useState("");
- async function add(e) {
-   e.preventDefault();
-   const res = await send("/api/employees", "POST", form);
-   const data = await res.json().catch(() => ({}));
-   if (!res.ok) return setMessage(data.message || `Add failed (${res.status})`);
-   setEmployees([...employees, data]);
-   setForm(empty);
-   setMessage("");
- }
+ const [success, setSuccess] = useState("");
+const [editingId, setEditingId] = useState(null);
+ function startEdit(emp) {
+ setForm(Object.fromEntries(Object.keys(empty).map((k) => [k, emp[k] ?? ""])));
+ setEditingId(emp.id);
+ setMessage("");
+ setSuccess("");
+}
+function cancelEdit() {
+ setForm(empty);
+ setEditingId(null);
+ setMessage("");
+}
+async function save(e) {
+ e.preventDefault();
+ setMessage("");
+ setSuccess("");
+ const editing = editingId !== null;
+ const url = editing ? `/api/employees/${editingId}` : "/api/employees";
+ const res = await send(url, editing ? "PUT" : "POST", form);
+ const data = await res.json().catch(() => ({}));
+ if (!res.ok) return setMessage(data.message || `Save failed (${res.status})`);
+ setEmployees(editing
+   ? employees.map((x) => (x.id === data.id ? data : x))
+   : [...employees, data]);
+ cancelEdit();
+ setSuccess(editing ? "Employee updated" : "Employee added");
+}
  async function remove(emp) {
    if (!window.confirm(`Remove ${emp.firstName} ${emp.lastName}?`)) return;
    const res = await send(`/api/employees/${emp.id}`, "DELETE");
    if (!res.ok) return setMessage(`Remove failed (${res.status})`);
    setEmployees(employees.filter((x) => x.id !== emp.id));
+   if (editingId === emp.id) cancelEdit();
+setMessage("");
+setSuccess("Employee removed");
  }
  return (
 <section style={{ marginTop: 24 }}>
-<h2>Add employee</h2>
-<form onSubmit={add} style={{ display: "grid", gap: 8 }}>
+<h2>{editingId === null ? "Add employee" : "Edit employee"}</h2>
+<form onSubmit={save} style={{ display: "grid", gap: 8 }}>
        {Object.keys(empty).filter((k) => k !== "status").map((key) => (
 <input
            key={key}
@@ -57,10 +79,12 @@ export default function AdminEmployees({ employees, setEmployees }) {
 <option value="ACTIVE">Active</option>
 <option value="INACTIVE">Inactive</option>
 </select>
-<button type="submit">Add</button>
+<button type="submit">{editingId === null ? "Add" : "Save"}</button>
+{editingId !== null && <button type="button" onClick={cancelEdit}>Cancel</button>}
 </form>
      {message && <p role="alert" style={{ color: "crimson" }}>{message}</p>}
-<EmployeeList employees={employees} onRemove={remove} />
+     {success && <p role="status">{success}</p>}
+<EmployeeList employees={employees} onRemove={remove} onEdit={startEdit} />
 </section>
  );
 }

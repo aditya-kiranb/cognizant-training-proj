@@ -22,21 +22,35 @@ public final class EmployeeSpecifications {
 
             String value = keyword.trim();
 
-            if (value.matches("\\d{1,18}")) {
-
-                return cb.equal(root.get("id"), Long.parseLong(value));
-
-            }
-
             String escaped = value.toLowerCase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
 
             String pattern = "%" + escaped + "%";
 
-            return cb.or(List.of("firstName", "lastName", "email", "department", "designation").stream()
+            if (value.matches("\\d{1,18}")) {
+
+                Predicate idMatch = cb.equal(root.get("id"), Long.parseLong(value));
+
+                if (value.length() < 4) {
+
+                    return idMatch;
+
+                }
+
+                return cb.or(idMatch, cb.like(root.get("mobile"), pattern, '\\'));
+
+            }
+
+            Predicate textMatch = cb.or(List.of("firstName", "lastName", "email", "mobile", "department", "designation")
+
+                    .stream()
 
                     .map(field -> cb.like(cb.lower(root.get(field)), pattern, '\\'))
 
                     .toArray(Predicate[]::new));
+
+            Predicate statusMatch = cb.like(cb.lower(root.get("status").as(String.class)), escaped + "%", '\\');
+
+            return cb.or(textMatch, statusMatch);
 
         };
 

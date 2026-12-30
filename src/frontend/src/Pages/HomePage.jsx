@@ -216,7 +216,7 @@ export default function HomePage() {
 
         } catch (e) {
 
- console.e("logout error:", e);
+ console.error("logout error:", e);
 
             setError("Unable to log out. Please try again.");
 
